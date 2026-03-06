@@ -32,7 +32,7 @@ def test_turn_dry_run_skips_execution():
     assert any(e["type"] == "step_skipped_dry_run" for e in body["events"])
 
 
-def test_turn_tool_executes_when_approved():
+def test_turn_tool_executes_through_mcp_when_approved():
     payload = {
         "session_id": "sess-1",
         "user_message": "Make a note called paper ideas",
@@ -41,4 +41,10 @@ def test_turn_tool_executes_when_approved():
     }
     status, body = handle_json_route("/v1/session/turn", payload)
     assert status == 200
-    assert any(e["type"] == "step_completed" and e.get("data", {}).get("note_id") == "note-1" for e in body["events"])
+    assert any(e["message"] == "MCP tool server ready" for e in body["events"])
+    assert any(
+        e["type"] == "step_completed"
+        and e["message"] == "Tool executed through MCP server"
+        and e.get("data", {}).get("note_id") == "note-1"
+        for e in body["events"]
+    )

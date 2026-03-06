@@ -6,6 +6,7 @@ from uuid import uuid4
 from app.core.executor import Executor
 from app.core.planner import Planner
 from app.core.policy import ConfirmationPolicy
+from app.mcp.server import MCPToolServer
 from app.models.contracts import TurnRequest, TurnResponse, UserPreferences
 from app.providers.llm import MockLLMProvider
 from app.tools.registry import build_registry
@@ -31,7 +32,8 @@ def session_turn(payload: dict) -> TurnResponse:
 
     planner = Planner(MockLLMProvider())
     registry = build_registry()
-    executor = Executor(registry, ConfirmationPolicy())
+    mcp_server = MCPToolServer(registry)
+    executor = Executor(mcp_server, ConfirmationPolicy())
     plan, plan_event = planner.make_plan(request.user_message)
     assistant_message, events = executor.execute(plan, request)
     return TurnResponse(request.session_id, assistant_message, plan, [plan_event, *events])

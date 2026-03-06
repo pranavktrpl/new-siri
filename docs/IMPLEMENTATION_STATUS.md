@@ -3,7 +3,7 @@
 ## Fully Implemented
 - Python backend endpoints for session start and turn execution.
 - Typed planner/executor loop with mock LLM provider.
-- Tool registry + six required tool interfaces.
+- Tool registry + six required tool interfaces, mediated through an MCP bridge server.
 - Confirmation policy and dry-run execution path.
 - Backend tests for planner/executor/routing.
 - iOS SwiftUI app skeleton with major V1 screens and core view model wiring.

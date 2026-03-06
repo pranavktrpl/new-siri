@@ -8,7 +8,7 @@ Orion Assistant is an iOS-native, voice-first personal assistant that uses a bac
 +---------------------+         HTTPS          +-----------------------------+
 | iOS SwiftUI Client  | <--------------------> | Python Agent Backend       |
 | - Chat + Voice UI   |                        | - Planner/Executor loop     |
-| - Plan/Activity UI  |                        | - Tool registry             |
+| - Plan/Activity UI  |                        | - MCP server bridge         |
 | - Approval Sheets   |                        | - Confirmation policy       |
 | - Preferences store |                        | - Dry-run + event log       |
 +----------+----------+                        +------+----------------------+
@@ -28,13 +28,14 @@ Orion Assistant is an iOS-native, voice-first personal assistant that uses a bac
 - `services/agent-backend/` — Python orchestration service.
 - `shared/contracts/` — Versioned JSON tool and event contracts.
 - `docs/` — product, architecture, security, status, and handoff docs.
+- `docs/LOCAL_MAC_AND_IPHONE_RUNBOOK.md` — step-by-step macOS setup, simulator/device testing, and deployment workflow.
 - `scripts/` — bootstrap/test/run helpers.
 - `fixtures/` — demo requests/responses.
 
 ## Implemented Features
 
 - Typed backend `/v1/session/start` and `/v1/session/turn` endpoints.
-- Planner + executor loop with retry/re-plan behavior and execution events.
+- Planner + executor loop with retry/re-plan behavior and execution events routed through an MCP tool server bridge.
 - Tool registry with interfaces for calendar, contacts, weather, notes, location/maps, and web search.
 - Confirmation policy with write-action gate and dry-run simulation.
 - Mock LLM provider with deterministic demo plans for required flows.

@@ -14,6 +14,8 @@
 - iOS runtime tests are not executable in this environment.
 
 ## How to Continue (Real Mac/Xcode)
+See `docs/LOCAL_MAC_AND_IPHONE_RUNBOOK.md` for the complete operational guide.
+
 1. Open `apps/ios` as an Xcode project/workspace scaffold and add signing.
 2. Replace mock iOS service adapters with EventKit/Contacts/MapKit/CoreLocation/WeatherKit implementations.
 3. Configure backend URL and run `services/agent-backend` locally.

@@ -19,9 +19,10 @@
 ## Backend Architecture
 - `api/routes.py`: versioned JSON endpoint handlers.
 - `core/planner.py`: converts user input and context into an executable plan.
-- `core/executor.py`: executes steps, runs tool calls, collects events, retries on failures.
+- `core/executor.py`: executes steps, forwards tool calls through MCP server, collects events, retries on failures.
 - `core/policy.py`: write-action confirmation + dry-run simulation.
 - `tools/registry.py`: typed tool dispatching and safety metadata.
+- `mcp/server.py`: Model Context Protocol-style bridge layer between executor and tool handlers.
 - `providers/llm.py`: provider interface + mock implementation.
 
 ## Agent Loop
