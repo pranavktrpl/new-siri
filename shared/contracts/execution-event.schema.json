@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExecutionEvent",
+  "type": "object",
+  "required": ["type", "message"],
+  "properties": {
+    "type": {"type": "string"},
+    "step_id": {"type": ["string", "null"]},
+    "message": {"type": "string"},
+    "data": {"type": "object"}
+  }
+}
