@@ -1,0 +1,6 @@
+{
+  "session_id": "sess-demo",
+  "user_message": "Schedule lunch with Amit tomorrow at 1 pm and remind me 30 minutes before",
+  "dry_run": false,
+  "approvals": {"s2": true, "s3": true}
+}
