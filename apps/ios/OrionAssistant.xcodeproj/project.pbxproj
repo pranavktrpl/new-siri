@@ -1,0 +1,144 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+	A001 /* OrionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B001; };
+	A002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B002; };
+	A003 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B003; };
+	A004 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B004; };
+	A005 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B005; };
+	A006 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B006; };
+	A007 /* PlanLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B007; };
+	A008 /* NotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B008; };
+	A009 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B009; };
+	A010 /* ApprovalSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B010; };
+	A011 /* BackendClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B011; };
+	A012 /* VoiceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B012; };
+	A013 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B013; };
+	A014 /* ContactsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B014; };
+	A015 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B015; };
+	A016 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B016; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+	B000 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = OrionAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
+	B001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrionApp.swift; sourceTree = "<group>"; };
+	B002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+	B003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+	B004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+	B005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+	B006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+	B007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanLogView.swift; sourceTree = "<group>"; };
+	B008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesView.swift; sourceTree = "<group>"; };
+	B009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+	B010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApprovalSheet.swift; sourceTree = "<group>"; };
+	B011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendClient.swift; sourceTree = "<group>"; };
+	B012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceController.swift; sourceTree = "<group>"; };
+	B013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmarterSiri/Services/CalendarService.swift; sourceTree = SOURCE_ROOT; };
+	B014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmarterSiri/Services/ContactsService.swift; sourceTree = SOURCE_ROOT; };
+	B015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmarterSiri/Services/LocationService.swift; sourceTree = SOURCE_ROOT; };
+	B016 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmarterSiri/Services/WeatherService.swift; sourceTree = SOURCE_ROOT; };
+	B100 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+	C001 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+	D000 = {isa = PBXGroup; children = (D100, D200,); sourceTree = "<group>"; };
+	D100 = {isa = PBXGroup; children = (B001,B002,B003,B004,B005,B006,B007,B008,B009,B010,B011,B012,B013,B014,B015,B016,B100,); path = SmarterSiri; sourceTree = "<group>"; };
+	D200 = {isa = PBXGroup; children = (B000,); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+	E001 = {
+		isa = PBXNativeTarget;
+		buildConfigurationList = F101;
+		buildPhases = (C001, G001, H001,);
+		buildRules = ();
+		dependencies = ();
+		name = OrionAssistant;
+		productName = OrionAssistant;
+		productReference = B000;
+		productType = "com.apple.product-type.application";
+	};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+	P000 = {
+		isa = PBXProject;
+		attributes = {LastUpgradeCheck = 1500; TargetAttributes = {E001 = {CreatedOnToolsVersion = 15.0;};};};
+		buildConfigurationList = F100;
+		compatibilityVersion = "Xcode 14.0";
+		developmentRegion = en;
+		hasScannedForEncodings = 0;
+		knownRegions = (en, Base,);
+		mainGroup = D000;
+		productRefGroup = D200;
+		projectDirPath = "";
+		projectRoot = "";
+		targets = (E001,);
+	};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+	G001 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+	H001 = {
+		isa = PBXSourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = (A001,A002,A003,A004,A005,A006,A007,A008,A009,A010,A011,A012,A013,A014,A015,A016,);
+		runOnlyForDeploymentPostprocessing = 0;
+	};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+	I100 = {isa = XCBuildConfiguration; buildSettings = {
+		ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+		CODE_SIGN_STYLE = Automatic;
+		CURRENT_PROJECT_VERSION = 1;
+		DEVELOPMENT_TEAM = "";
+		GENERATE_INFOPLIST_FILE = NO;
+		INFOPLIST_FILE = SmarterSiri/Info.plist;
+		IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+		LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks",);
+		MARKETING_VERSION = 1.0;
+		PRODUCT_BUNDLE_IDENTIFIER = com.orion.assistant;
+		PRODUCT_NAME = "$(TARGET_NAME)";
+		SWIFT_VERSION = 5.0;
+		TARGETED_DEVICE_FAMILY = "1,2";
+	}; name = Debug; };
+	I101 = {isa = XCBuildConfiguration; buildSettings = {
+		ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+		CODE_SIGN_STYLE = Automatic;
+		CURRENT_PROJECT_VERSION = 1;
+		DEVELOPMENT_TEAM = "";
+		GENERATE_INFOPLIST_FILE = NO;
+		INFOPLIST_FILE = SmarterSiri/Info.plist;
+		IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+		LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks",);
+		MARKETING_VERSION = 1.0;
+		PRODUCT_BUNDLE_IDENTIFIER = com.orion.assistant;
+		PRODUCT_NAME = "$(TARGET_NAME)";
+		SWIFT_VERSION = 5.0;
+		TARGETED_DEVICE_FAMILY = "1,2";
+	}; name = Release; };
+	I200 = {isa = XCBuildConfiguration; buildSettings = {SWIFT_VERSION = 5.0;}; name = Debug; };
+	I201 = {isa = XCBuildConfiguration; buildSettings = {SWIFT_VERSION = 5.0;}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+	F100 = {isa = XCConfigurationList; buildConfigurations = (I200,I201,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	F101 = {isa = XCConfigurationList; buildConfigurations = (I100,I101,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+	};
+	rootObject = P000;
+}
