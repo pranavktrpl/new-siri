@@ -17,14 +17,13 @@
 - `PreferenceStore`: local persistence for assistant profile and safety preferences.
 
 ## Backend Architecture
-- `api/routes.py`: versioned JSON endpoint handlers (`/v1/session/start`, `/v1/session/turn`, `/v1/session/history`, `/healthz`).
+- `api/routes.py`: versioned JSON endpoint handlers.
 - `core/planner.py`: converts user input and context into an executable plan.
 - `core/executor.py`: executes steps, forwards tool calls through MCP server, collects events, retries on failures.
 - `core/policy.py`: write-action confirmation + dry-run simulation.
 - `tools/registry.py`: typed tool dispatching and safety metadata.
 - `mcp/server.py`: Model Context Protocol-style bridge layer between executor and tool handlers.
 - `providers/llm.py`: provider interface + mock implementation.
-- `storage/db.py`: SQLite persistence and migration runner.
 
 ## Agent Loop
 1. Receive turn request (message, settings, context).
@@ -35,7 +34,7 @@
    - execute tool call or simulate in dry-run
    - append execution events
 4. If step fails, trigger bounded re-plan attempt.
-5. Return assistant response + plan + event log, with optional SSE event stream endpoint.
+5. Return assistant response + plan + event log.
 
 ## Tool Contracts
 Shared JSON schemas define:

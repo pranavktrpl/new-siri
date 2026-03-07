@@ -33,7 +33,5 @@
 	<string>Orion uses your location to provide routes and commute-aware suggestions.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Orion uses the microphone for push-to-talk voice commands.</string>
-	<key>ORION_BACKEND_BASE_URL</key>
-	<string>http://localhost:8000</string>
 </dict>
 </plist>

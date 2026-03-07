@@ -1,7 +1,7 @@
 # Handoff Report
 
 ## What Was Built
-- Production-minded V1 architecture for Orion Assistant with a typed backend orchestrator, SSE stream support, persistence, and a checked-in Xcode workspace/project.
+- Production-minded V1 architecture for Orion Assistant with a typed backend orchestrator and iOS SwiftUI app skeleton.
 - End-to-end mock flows for planning, approvals, dry-run, and execution logs.
 - Documentation package covering product/architecture/security/status.
 
