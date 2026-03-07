@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PYTHONPATH="services/agent-backend:${PYTHONPATH:-}"
+python - <<'PY'
+from app.storage.db import run_migrations
+run_migrations()
+print('Migrations applied')
+PY
