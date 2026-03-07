@@ -17,7 +17,6 @@ This guide explains exactly how to run Orion Assistant backend locally, connect 
 git clone <your-fork-or-origin-url> new-siri
 cd new-siri
 ./scripts/bootstrap
-./scripts/migrate
 ./scripts/test
 ```
 
@@ -35,23 +34,17 @@ Validate from terminal tab B:
 
 Expected: JSON response containing `assistant_message`, `plan`, and `events`.
 
-Optional stream check:
-
-```bash
-curl -N "http://localhost:8000/v1/session/turn/stream?session_id=sess-demo&user_message=weather%20near%20IIT%20Delhi"
-```
-
-Expected: `text/event-stream` events ending with `event: done`.
-
 ## 3) Create/Open iOS Project in Xcode
 
-This repo includes the Swift source tree and a checked-in Xcode project/workspace (`apps/ios/OrionAssistant.xcodeproj`, `apps/ios/OrionAssistant.xcworkspace`).
+This repo includes the Swift source tree under `apps/ios/SmarterSiri` but not a generated `.xcodeproj`.
 
-1. Open `apps/ios/OrionAssistant.xcworkspace` in Xcode.
-2. Select the `OrionAssistant` target.
-3. Set your Team + unique Bundle Identifier in Signing & Capabilities.
-4. Confirm `SmarterSiri/Info.plist` is used by the target.
-5. Build once to verify indexing and target membership.
+1. Open Xcode.
+2. Create a new iOS App project named `SmarterSiri` (or `OrionAssistant`).
+3. Set interface to SwiftUI and language Swift.
+4. Replace generated source files with files from:
+   - `apps/ios/SmarterSiri/`
+   - `apps/ios/SmarterSiriTests/`
+5. Ensure target membership is correct for app vs test files.
 
 ## 4) Configure Backend URL for Simulator vs Device
 

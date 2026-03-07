@@ -24,7 +24,7 @@ Orion Assistant is an iOS-native, voice-first personal assistant that uses a bac
 
 ## Repository Layout
 
-- `apps/ios/` — SwiftUI app source plus checked-in Xcode project/workspace.
+- `apps/ios/` — SwiftUI app skeleton and view models.
 - `services/agent-backend/` — Python orchestration service.
 - `shared/contracts/` — Versioned JSON tool and event contracts.
 - `docs/` — product, architecture, security, status, and handoff docs.
@@ -38,7 +38,6 @@ Orion Assistant is an iOS-native, voice-first personal assistant that uses a bac
 - Planner + executor loop with retry/re-plan behavior and execution events routed through an MCP tool server bridge.
 - Tool registry with interfaces for calendar, contacts, weather, notes, location/maps, and web search.
 - Confirmation policy with write-action gate and dry-run simulation.
-- SQLite persistence with schema migrations for sessions, turns, and execution events.
 - Mock LLM provider with deterministic demo plans for required flows.
 - iOS SwiftUI V1 skeleton:
   - onboarding
@@ -55,13 +54,12 @@ Orion Assistant is an iOS-native, voice-first personal assistant that uses a bac
 
 - iOS compilation/signing is not runnable in this Linux sandbox.
 - Real Apple framework integrations (EventKit/Contacts/WeatherKit/CoreLocation) are represented by protocol-driven adapters and mocked execution paths.
-- SSE endpoint is available for streaming execution events (`/v1/session/turn/stream`), with JSON turn endpoint retained for compatibility.
+- Streaming transport is modeled in event objects, but HTTP response is currently non-streaming JSON.
 
 ## Quickstart
 
 ```bash
 ./scripts/bootstrap
-./scripts/migrate
 ./scripts/test
 ./scripts/run-backend
 ```

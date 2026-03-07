@@ -1,16 +1,7 @@
-from pathlib import Path
-
-from app.api.routes import handle_json_route, sse_payload_from_events, stream_turn_events
-from app.storage.db import DB_PATH, run_migrations
+from app.api.routes import handle_json_route
 
 
-def setup_module() -> None:
-    if Path(DB_PATH).exists():
-        Path(DB_PATH).unlink()
-    run_migrations()
-
-
-def test_session_start_persists_session():
+def test_session_start():
     status, body = handle_json_route("/v1/session/start", {})
     assert status == 200
     assert body["session_id"].startswith("sess-")
@@ -57,33 +48,3 @@ def test_turn_tool_executes_through_mcp_when_approved():
         and e.get("data", {}).get("note_id") == "note-1"
         for e in body["events"]
     )
-
-
-def test_history_endpoint_returns_turns():
-    _, body = handle_json_route(
-        "/v1/session/turn",
-        {
-            "session_id": "sess-history",
-            "user_message": "weather update",
-            "dry_run": False,
-            "approvals": {},
-        },
-    )
-    assert body["assistant_message"]
-    status, history = handle_json_route("/v1/session/history", {"session_id": "sess-history", "limit": 5})
-    assert status == 200
-    assert len(history["turns"]) >= 1
-
-
-def test_sse_payload_contains_done_event():
-    events = stream_turn_events(
-        {
-            "session_id": "sess-stream",
-            "user_message": "make a note called paper ideas",
-            "dry_run": True,
-            "approvals": {"s1": True, "s2": True},
-        }
-    )
-    payload = sse_payload_from_events(events)
-    assert "event: done" in payload
-    assert "event: plan_created" in payload
